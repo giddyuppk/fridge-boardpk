@@ -1,0 +1,10 @@
+{
+  "name": "Fridge board",
+  "short_name": "Board",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#f8f0e2",
+  "theme_color": "#3f6b16",
+  "icons": [{ "src": "assets/icons/app.png", "sizes": "192x192", "type": "image/png" }]
+}

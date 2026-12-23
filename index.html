@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Fridge board</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" sizes="192x192" href="assets/icons/app.png">
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+<div id="home" class="screen">
+  <div id="top">
+    <div id="when"><div id="clock">--:--</div><div id="date"></div></div>
+    <div id="buttons">
+      <button type="button" id="gear" class="round" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3" stroke="currentColor" stroke-width="2.5"/></svg></button>
+      <button type="button" id="night" class="round" aria-label="Day or night"></button>
+      <div id="micbox">
+        <button type="button" id="mic" class="round" aria-label="Speak">
+          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0012 0M12 17v4M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div id="hint">Say: add milk</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tiles">
+    <button type="button" class="tile" data-name="To buy"><span class="pic"><img src="assets/icons/tobuy.png" alt=""></span><span class="name">To buy</span><span class="pill" id="count-tobuy"></span></button>
+    <button type="button" class="tile" data-name="Fridge"><span class="pic"><img src="assets/icons/fridge.png" alt=""></span><span class="name">Fridge</span><span class="pill" id="count-fridge"></span></button>
+    <button type="button" class="tile" data-name="Kitchen"><span class="pic"><img src="assets/icons/kitchen.png" alt=""></span><span class="name">Kitchen</span><span class="pill" id="count-kitchen"></span></button>
+    <button type="button" class="tile" data-name="Recipes"><span class="pic"><img src="assets/icons/recipes.png" alt=""></span><span class="name">Recipes</span><span class="pill">videos</span></button>
+    <button type="button" class="tile" data-name="Reminders"><span class="pic">
+      <svg viewBox="0 0 100 100"><rect x="18" y="14" width="64" height="76" rx="10" fill="#e0a85a"/><rect x="25" y="23" width="50" height="60" rx="5" fill="#fffaf0"/><rect x="36" y="8" width="28" height="14" rx="5" fill="#8a8f94"/><path d="M32 39l5 5 8-9M32 57l5 5 8-9" fill="none" stroke="#3f7d20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 41h16M52 59h16M32 73h36" stroke="#b9ad99" stroke-width="5" stroke-linecap="round"/></svg>
+    </span><span class="name">Reminders</span><span class="pill" id="count-reminders"></span></button>
+  </div>
+</div>
+<div id="tobuy" class="screen" hidden>
+  <div class="bar">
+    <button type="button" class="round" data-act="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1>To buy</h1>
+    <p>Tap a picture once it is in your basket</p>
+    <button type="button" class="round" data-act="mic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0012 0M12 17v4M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="body">
+    <div id="cards"></div>
+    <div id="suggest"><h2>Suggested for you</h2><div id="suggest-list"></div></div>
+  </div>
+  <div class="foot">
+    <button type="button" class="big main" data-act="done" id="done"></button>
+    <button type="button" class="big" data-act="qr">QR to phone</button>
+  </div>
+</div>
+
+<div id="fridge" class="screen stock" hidden>
+  <div class="bar">
+    <button type="button" class="round" data-act="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1>Fridge</h1>
+    <p></p>
+    <button type="button" class="round" data-act="mic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0012 0M12 17v4M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="shelf"></div>
+</div>
+
+<div id="kitchen" class="screen stock" hidden>
+  <div class="bar">
+    <button type="button" class="round" data-act="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1>Kitchen</h1>
+    <p></p>
+    <button type="button" class="round" data-act="mic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0012 0M12 17v4M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="shelf"></div>
+</div>
+
+<div id="recipes" class="screen" hidden>
+  <div class="bar">
+    <button type="button" class="round" data-act="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1>Recipes</h1>
+    <p></p>
+    <button type="button" id="cook" class="big" data-act="cook">What can I cook?</button>
+    <button type="button" class="round" data-act="mic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0012 0M12 17v4M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div id="recipe-body"></div>
+  <div class="timerbar">
+    <b>Timer</b>
+    <button type="button" data-act="timer" data-id="5">5 min</button>
+    <button type="button" data-act="timer" data-id="10">10 min</button>
+    <button type="button" data-act="timer" data-id="15">15 min</button>
+    <div class="running"></div>
+  </div>
+</div>
+
+<div id="reminders" class="screen" hidden>
+  <div class="bar">
+    <button type="button" class="round" data-act="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1>Reminders</h1>
+    <p></p>
+    <button type="button" class="round" data-act="mic" aria-label="Speak"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0012 0M12 17v4M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="body">
+    <div id="todos"></div>
+    <div id="adder"><div id="daypick"></div><div id="ready"></div></div>
+  </div>
+  <div class="timerbar">
+    <b>Timer</b>
+    <button type="button" data-act="timer" data-id="5">5 min</button>
+    <button type="button" data-act="timer" data-id="10">10 min</button>
+    <button type="button" data-act="timer" data-id="15">15 min</button>
+    <div class="running"></div>
+  </div>
+</div>
+
+<button type="button" id="timer-pill" hidden></button>
+<div id="alarm" hidden><div><p id="alarm-text"></p><button type="button" id="alarm-stop" class="big main">Stop</button></div></div>
+
+<div id="qr" hidden>
+  <div>
+    <div id="qr-picture"></div>
+    <div class="side"><h2>Scan with your phone</h2><pre id="qr-text"></pre><button type="button" id="qr-close" class="big main">Close</button></div>
+  </div>
+</div>
+
+<div id="settings" hidden>
+  <div>
+    <h2>Settings</h2>
+    <button type="button" id="backup" class="big">Save a backup</button>
+    <label class="big">Restore a backup<input type="file" id="restore-file" accept=".json,application/json"></label>
+    <button type="button" id="fresh" class="big"></button>
+    <button type="button" id="settings-close" class="big main">Close</button>
+  </div>
+</div>
+<div id="saver" hidden><div id="saver-face"><div id="saver-clock"></div><div id="saver-date"></div></div></div>
+
+<div id="picker" hidden>
+  <div class="bar"><h1 id="picker-title">Add item</h1><p></p><button type="button" class="big main" data-act="close" id="picker-done">Done</button></div>
+  <div id="tabs"></div>
+  <div id="choices"></div>
+</div>
+<div id="toast"><span id="toast-text"></span><button type="button" id="undo">Undo</button></div>
+<script src="js/store.js"></script>
+<script src="js/dishes.js"></script>
+<script src="js/commands.js"></script>
+<script src="js/vendor/qrcode.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/picker.js"></script>
+<script src="js/home.js"></script>
+<script src="js/tobuy.js"></script>
+<script src="js/stock.js"></script>
+<script src="js/timers.js"></script>
+<script src="js/recipes.js"></script>
+<script src="js/reminders.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/idle.js"></script>
+</body>
+</html>

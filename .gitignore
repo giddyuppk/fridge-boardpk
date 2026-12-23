@@ -1,0 +1,5 @@
+# Original pictures, the spec and local settings stay on the laptop
+design/
+.claude/
+*.log
+__pycache__/
