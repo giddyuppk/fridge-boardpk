@@ -121,4 +121,24 @@ assert.strictEqual(p('add raw mango').id, 'rawmango');
 assert.strictEqual(p('add gongura').id, 'gongura');
 assert.strictEqual(p('add sorakaya').id, 'bottlegourd');
 assert.strictEqual(p('add yellow cucumber').id, 'dosakaya');
+// Every photo is used by a real recipe and its file is there.
+require('../js/dishes.js'); require('../js/photos.js');
+var fs = require('fs'), path = require('path');
+var names = global.DISHES.map(function (d) { return d.name; });
+global.DISH_PHOTOS.forEach(function (key) {
+  assert.ok(fs.existsSync(path.join(__dirname, '../assets/dishes', key + '.png')), key);
+  assert.ok(names.some(function (n) { return global.photoOf(n) === key; }), 'unused photo ' + key);
+});
+// Cooking diary
+empty();
+assert.strictEqual(B.cook('Idli'), true);
+assert.strictEqual(B.cook('Idli'), false, 'once a day');
+B.state().cooked.push({ name: 'Idli', day: B.weekStart() - 1 }, { name: 'Dosa', day: B.weekStart() });
+assert.deepStrictEqual(B.cooked(B.today()), [{ name: 'Idli', count: 1 }]);
+assert.strictEqual(B.cooked(B.weekStart()).filter(function (c) { return c.name === 'Idli'; })[0].count, 1, 'last week is left out');
+assert.strictEqual(B.cooked(B.weekStart() - 7)[0].count, 2);
+assert.strictEqual(new Date((B.weekStart()) * 864e5).getUTCDay(), 1, 'weeks start on Monday');
+assert.strictEqual(new Date((B.monthStart()) * 864e5).getUTCDate(), 1);
+B.uncook('Idli');
+assert.deepStrictEqual(B.cooked(B.today()).map(function (c) { return c.name; }).indexOf('Idli'), -1);
 console.log('All rules pass');

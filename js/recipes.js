@@ -20,7 +20,7 @@
   function card(entry) {
     var need = lacking(entry.dish).length;
     return '<button type="button" class="dish" data-act="dish" data-id="' + entry.index + '">' +
-      App.picture(B.byId[entry.dish.picture]) + '<span><b>' + entry.dish.name + '</b><small' +
+      App.dishPicture(entry.dish) + '<span><b>' + entry.dish.name + '</b><small' +
       (need ? '' : ' class="ready"') + '>' + (need ? need + ' not at home' : 'All at home') + '</small></span></button>';
   }
 
@@ -55,9 +55,10 @@
     return '<div id="detail"><h2>' + dish.name + '</h2><div id="parts">' + dish.ingredients.map(function (id) {
       var state = B.have(id) ? 'have' : B.entry(id) ? 'listed' : 'none';
       var note = { have: 'at home', listed: 'on To buy', none: 'missing' }[state];
-      return '<div class="part ' + state + '"><b>' + B.byId[id].name + '</b><small>' + note + '</small></div>';
+      return '<div class="part ' + state + '">' + App.picture(B.byId[id]) + '<b>' + B.byId[id].name + '</b><small>' + note + '</small></div>';
     }).join('') + '</div><div class="foot">' +
       '<a class="big main" target="_blank" rel="noopener" href="' + video(dish) + '">&#9654; Watch video</a>' +
+      '<button type="button" class="big" data-act="cooked">I cooked this</button>' +
       (need.length ? '<button type="button" class="big" data-act="missing">Add ' + need.length +
         ' missing to To buy</button>' : '') + '</div></div>';
   }
@@ -85,6 +86,11 @@
     if (name === 'missing') {
       var need = missing(DISHES[open]);
       App.undoable(function () { need.forEach(function (itemId) { B.add(itemId); }); }, need.length + ' added to To buy');
+    }
+    if (name === 'cooked') {
+      var made = DISHES[open].name;
+      if (B.cooked(B.today()).some(function (c) { return c.name === made; })) { App.toast('Already in today\'s diary'); }
+      else { App.undoable(function () { B.cook(made); }, 'Added to today\'s diary'); }
     }
     if (name === 'timer') { App.timers.start(+id); }
     if (name === 'stop-timer') { App.timers.cancel(id); }

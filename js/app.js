@@ -16,6 +16,12 @@ var App = (function () {
     return item.picture ? '<img src="assets/icons/' + item.id + '.png" alt="">' :
       '<span class="letter">' + item.name.charAt(0) + '</span>';
   }
+  // The dish's photo if it has one, otherwise its main ingredient.
+  function dishPicture(dish) {
+    var key = window.photoOf(dish.name);
+    return key ? '<img class="photo" src="assets/dishes/' + key + '.png" alt="">' :
+      picture(window.Board.byId[dish.picture]);
+  }
   function amount(item, qty) {
     if (item.unit === 'pcs') { return String(qty); }
     if (item.unit === 'bunch' || item.unit === 'packet') {
@@ -66,5 +72,5 @@ var App = (function () {
     refresh();
     if (!window.Board.storageOk()) { toast('This browser is not saving. Changes will be lost.'); }
   });
-  return { screens: screens, refresh: refresh, hide: hide, clock: clock, date: date, amount: amount, escape: escape, onTap: onTap, undoable: undoable, picture: picture, toast: toast, el: el };
+  return { screens: screens, refresh: refresh, hide: hide, clock: clock, date: date, amount: amount, escape: escape, onTap: onTap, undoable: undoable, picture: picture, dishPicture: dishPicture, toast: toast, el: el };
 })();

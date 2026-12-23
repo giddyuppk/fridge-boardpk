@@ -331,6 +331,34 @@
     save();
   }
 
+  // The cooking diary: one entry per dish per day.
+  function weekStart() { return today() - (today() + 3) % 7; }  // Monday
+  function monthStart() { return today() - (new Date().getDate() - 1); }
+  // False if that dish is already down for today.
+  function cook(name) {
+    var t = today();
+    var all = state.cooked || [];
+    if (all.some(function (c) { return c.name === name && c.day === t; })) { return false; }
+    // Nothing older than this month and this week is ever shown, so two months is plenty.
+    state.cooked = all.filter(function (c) { return c.day > t - 62; }).concat({ name: name, day: t });
+    save();
+    return true;
+  }
+  function uncook(name) {
+    var t = today();
+    state.cooked = (state.cooked || []).filter(function (c) { return c.name !== name || c.day !== t; });
+    save();
+  }
+  // Dishes cooked on or after the given day, most often first.
+  function cooked(from) {
+    var counts = {};
+    (state.cooked || []).forEach(function (c) {
+      if (c.day >= from && c.day <= today()) { counts[c.name] = (counts[c.name] || 0) + 1; }
+    });
+    return Object.keys(counts).map(function (name) { return { name: name, count: counts[name] }; })
+      .sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+  }
+
   function startFresh() {
     state = { list: [], stock: [], bought: {}, finished: {}, dismissed: {}, reminders: [] };
     save();
@@ -349,6 +377,7 @@
       list: data.list.filter(known),
       stock: data.stock.filter(function (lot) { return known(lot) && isFinite(lot.useBy); }),
       bought: bought, finished: data.finished || {}, dismissed: data.dismissed || {},
+      cooked: (data.cooked || []).filter(function (c) { return c && typeof c.name === 'string' && isFinite(c.day); }),
       reminders: (data.reminders || []).filter(function (r) { return r && typeof r.text === 'string' && isFinite(r.day); })
     };
     save();
@@ -452,6 +481,7 @@
     items: items, byId: byId, today: today, ranked: ranked, interval: interval, startFresh: startFresh, importData: importData, reminders: reminders, remind: remind, clearReminder: clearReminder, count: count, have: have, stockIn: stockIn, addStock: addStock, removeStock: removeStock, finish: finish,
     entry: entry, add: add, addMisc: addMisc, change: change, tick: tick, remove: remove, dismiss: dismiss,
     doneShopping: doneShopping,
+    cook: cook, uncook: uncook, cooked: cooked, weekStart: weekStart, monthStart: monthStart,
     list: function () { return state.list; },
     state: function () { return state; },
     snapshot: function () { return JSON.stringify(state); },

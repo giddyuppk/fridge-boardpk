@@ -6,6 +6,8 @@
   var enter = page.requestFullscreen || page.webkitRequestFullscreen;
   if (!enter || !('ontouchstart' in window)) { return; }
   document.addEventListener('click', function () {
-    if (!document.fullscreenElement && !document.webkitFullscreenElement) { enter.call(page); }
+    if (document.fullscreenElement || document.webkitFullscreenElement) { return; }
+    var asked = enter.call(page);
+    if (asked && asked.catch) { asked.catch(function () {}); }  // refused: stay as we are
   }, true);
 })();
