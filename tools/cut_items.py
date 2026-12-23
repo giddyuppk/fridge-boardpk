@@ -1,4 +1,4 @@
-"""Cuts the item pictures out of the four sheets in design/. Run from the project root:
+"""Cuts the item pictures out of the sheets in design/. Run from the project root:
    python tools/cut_items.py
 Each sheet is listed row by row: (top, bottom, column edges, item ids). '-' skips a picture."""
 from PIL import Image, ImageDraw
@@ -50,7 +50,25 @@ SHEETS = {
   (83,357, SIX, 'chilli curryleaves drumstick okra rawbanana ashgourd'),
   (370,638, SIX, 'gongura ivygourd rawmango chicken fish chickpeas'),
   (652,916, SIX, 'rajma ragi sambarpowder rasampowder pepper hing'),
-  (934,1213, SIX, 'fenugreek jaggery sugar turmeric redchilli garam')]
+  (934,1213, SIX, 'fenugreek jaggery sugar turmeric redchilli garam')],
+ # names sit at different heights here, so each picture has its own bottom edge
+ 'Indian Ingredients Infographic Grid.png': [
+  (26,258, [(16,303)], 'dosakaya'),
+  (26,258, [(328,615)], 'ridgegourd'),
+  (26,258, [(640,927)], 'bottlegourd'),
+  (26,258, [(952,1239)], 'bittergourd'),
+  (336,569, [(16,303)], 'jackfruit'),
+  (336,553, [(328,615)], 'mutton'),
+  (336,569, [(640,927)], 'prawns'),
+  (336,570, [(952,1239)], 'basmati'),
+  (646,864, [(16,303)], 'ricerava'),
+  (646,866, [(328,615)], 'puffedrice'),
+  (646,854, [(640,927)], 'starchsheets'),
+  (646,866, [(952,1239)], 'sesame'),
+  (956,1184, [(16,303)], 'ajwain'),
+  (956,1159, [(328,615)], 'cardamom'),
+  (956,1174, [(640,927)], 'saffron'),
+  (956,1157, [(952,1239)], 'wholespices')]
 }
 
 def ink(p): return min(p) < 238
