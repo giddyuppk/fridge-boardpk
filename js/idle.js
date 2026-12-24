@@ -1,12 +1,12 @@
 /* What the screen does when nobody is touching it:
      2 minutes   back to the home screen (Recipes stays open, someone may be cooking)
-     30 minutes  dark wallpaper with a large clock
+     3 minutes   dark wallpaper with a large clock
      11 pm - 6 am  fully black after 2 minutes; only a touch wakes it
    A finished timer still shows over all of these. Also saves the page for use without internet. */
 (function () {
   'use strict';
   var MINUTE = 60000;
-  var HOME_AFTER = 2 * MINUTE, CLOCK_AFTER = 30 * MINUTE, BLACK_AFTER = 2 * MINUTE;
+  var HOME_AFTER = 2 * MINUTE, CLOCK_AFTER = 3 * MINUTE, BLACK_AFTER = 2 * MINUTE;
   var BLACK_FROM = 23, BLACK_UNTIL = 6; // hours, 24-hour clock
   var el = App.el, saver = el('saver');
   var last = Date.now(), minute = null;

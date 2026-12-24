@@ -1,4 +1,4 @@
-"""Cuts the dish photos out of design/dish1.png and dish2.png (5 x 5 each). Run from the project root."""
+"""Cuts the dish photos out of design/dish1.png to dish3.png (5 x 5 each). Run from the project root."""
 from PIL import Image, ImageDraw
 
 COLS = [(15, 247), (266, 495), (513, 743), (761, 991), (1009, 1242)]
@@ -12,7 +12,9 @@ SHEETS = [
  ('dish2.png', [208, 478, 723, 958, 1199],
   'muttoncurry eggcurry vegcurry okrapulusu beansporiyal potatofry greens coconutchutney tomatopachadi '
   'gongurapachadi kandipodi murukku chekkalu pakoda masalavada sundal payasam kesari laddu ariselu '
-  'bobbatlu kaja jangri pootharekulu mysorepak', {'vegcurry': 205, 'beansporiyal': 205})]
+  'bobbatlu kaja jangri pootharekulu mysorepak', {'vegcurry': 205, 'beansporiyal': 205}),
+ ('dish3.png', [207, 454, 702, 945, 1192],
+  'uttapam idiyappam parotta poorimasala morkuzhambu poondukuzhambu okrafry brinjalfry rawbananafry ivygourdfry cauliflowerfry carrotporiyal beetrootporiyal mushroomfry ashgourdkootu greenpachadi mintchutney peanutchutney mixture seedai sakkaraipongal carrothalwa kozhukattai suzhiyan badusha', {'poondukuzhambu': 449, 'mushroomfry': 698, 'greenpachadi': 942, 'mixture': 941})]
 
 def cut(cell):
     pad = Image.new('RGB', (cell.width + 4, cell.height + 4), (255, 255, 255))
