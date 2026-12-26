@@ -427,6 +427,25 @@
     state.stock = state.stock.filter(function (lot) { return lot.id !== id || placeOf(lot) !== place; });
     save();
   }
+  // The - and + buttons. More goes on the newest purchase, less comes off the oldest.
+  // Never below one step: "Finished" is how something leaves the shelf.
+  function changeStock(id, place, direction) {
+    var lots = state.stock.filter(function (lot) { return lot.id === id && placeOf(lot) === place; })
+      .sort(function (a, b) { return a.useBy - b.useBy; });
+    if (!lots.length) { return; }
+    var step = byId[id].step;
+    if (direction > 0) { lots[lots.length - 1].qty = round(lots[lots.length - 1].qty + step); save(); return; }
+    var total = lots.reduce(function (sum, lot) { return sum + lot.qty; }, 0);
+    var take = Math.min(step, round(total - step));
+    lots.forEach(function (lot) {
+      if (take <= 0) { return; }
+      var used = Math.min(lot.qty, take);
+      lot.qty = round(lot.qty - used);
+      take = round(take - used);
+    });
+    state.stock = state.stock.filter(function (lot) { return lot.qty > 0; });
+    save();
+  }
   // Used up: off the shelf and onto the list. Purchase history is left alone.
   function finish(id, place) {
     if (!entry(id)) { add(id); }
@@ -478,7 +497,7 @@
 
   load();
   root.Board = {
-    items: items, byId: byId, today: today, ranked: ranked, interval: interval, startFresh: startFresh, importData: importData, reminders: reminders, remind: remind, clearReminder: clearReminder, count: count, have: have, stockIn: stockIn, addStock: addStock, removeStock: removeStock, finish: finish,
+    items: items, byId: byId, today: today, ranked: ranked, interval: interval, startFresh: startFresh, importData: importData, reminders: reminders, remind: remind, clearReminder: clearReminder, count: count, have: have, stockIn: stockIn, addStock: addStock, removeStock: removeStock, changeStock: changeStock, finish: finish,
     entry: entry, add: add, addMisc: addMisc, change: change, tick: tick, remove: remove, dismiss: dismiss,
     doneShopping: doneShopping,
     cook: cook, uncook: uncook, cooked: cooked, weekStart: weekStart, monthStart: monthStart,

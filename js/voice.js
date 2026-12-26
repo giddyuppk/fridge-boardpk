@@ -17,7 +17,9 @@
     var c = window.parseCommand(heard, B.items);
     var item = c.id && B.byId[c.id];
     if (c.type === 'add') {
-      change(heard, item.name + ' added to To buy', function () { B.add(c.id, c.qty); });
+      App.addToBuy(c.id, function (clear) {
+        change(heard, item.name + ' added to To buy', function () { clear(); B.add(c.id, c.qty); });
+      });
     } else if (c.type === 'remove') {
       if (!item || !B.entry(c.id)) { say(heard, 'that is not on the list'); return; }
       change(heard, item.name + ' removed', function () { B.remove(c.id); });

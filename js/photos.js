@@ -25,10 +25,10 @@
     sambar: 'Andhra sambar; Munagakaya sambar; Vankaya sambar; Mixed vegetable sambar; Dosakaya sambar; Pappu charu; Onion sambar; Vegetable sambar; Tiffin sambar; Arachuvitta sambar; Paasi paruppu sambar; Mullangi sambar (radish); Keerai sambar',
     rasam: 'Pachi pulusu; Tomato rasam; Pepper rasam; Lemon rasam; Poondu rasam (garlic); Jeera rasam; Paruppu rasam',
     guttivankaya: 'Gutti vankaya kura; Vankaya tomato kura; Ennai kathirikai kuzhambu',
-    chickencurry: 'Gongura chicken; Andhra chicken curry; Kodi kura; Chicken kuzhambu; Chettinad chicken; Pepper chicken',
+    chickencurry: 'Gongura chicken; Andhra chicken curry; Kodi kura; Chicken kuzhambu; Chettinad chicken',
     fishpulusu: 'Chepala pulusu; Meen kuzhambu (fish)',
     prawncurry: 'Royyala iguru; Eral thokku (prawn)',
-    muttoncurry: 'Andhra mutton curry; Mutton kuzhambu; Mutton chukka',
+    muttoncurry: 'Andhra mutton curry; Mutton kuzhambu',
     eggcurry: 'Egg curry',
     vegcurry: 'Tomato koora; Dosakaya koora; Beerakaya koora; Sorakaya koora; Aloo tomato curry; Vegetable kurma; Avial; Panasa pottu koora; Paruppu urundai kuzhambu; Kondakadalai kuzhambu (chickpeas); Chow chow kootu; Sorakkai kootu (bottle gourd); Peerkangai kootu (ridge gourd); Cabbage kootu',
     okrapulusu: 'Bendakaya pulusu; Vatha kuzhambu; Kara kuzhambu',
@@ -77,7 +77,16 @@
     carrothalwa: 'Carrot halwa',
     kozhukattai: 'Kozhukattai',
     suzhiyan: 'Suzhiyan; Boorelu',
-    badusha: 'Badusha'
+    badusha: 'Badusha',
+    chickenfry: 'Kodi vepudu (chicken fry)',
+    chicken65: 'Chicken 65',
+    eggfry: 'Egg fry (guddu vepudu)',
+    fishfry: 'Chepa vepudu (fish fry)',
+    prawnfry: 'Royyala vepudu (prawn fry)',
+    muttonfry: 'Mutton fry (mamsam vepudu); Mutton chukka',
+    eggpodimas: 'Egg podimas',
+    anchovyfry: 'Nethili fry (anchovy)',
+    chickenpepperfry: 'Chicken pepper fry; Pepper chicken'
   };
   var of = {};
   Object.keys(LIST).forEach(function (key) {

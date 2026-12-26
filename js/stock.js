@@ -27,10 +27,12 @@
     }
     return '<div class="card' + (line.useBy - B.today() <= 2 ? ' urgent' : '') + '">' +
       '<span class="thumb">' + App.picture(item) + '</span>' +
-      '<div class="info"><b>' + item.name + '</b><span class="status">' + App.amount(item, line.qty) +
-      ' &middot; <em>' + flag(line.useBy) + '</em></span>' +
-      button('finish', line.id, 'finish', 'Finished', 'Finished: ' + item.name) + '</div>' +
-      button('ask', line.id, 'more', '&middot;&middot;&middot;', 'Options for ' + item.name) + '</div>';
+      '<div class="info"><b>' + item.name + '</b><span class="status"><em>' + flag(line.useBy) + '</em></span></div>' +
+      button('ask', line.id, 'more', '&middot;&middot;&middot;', 'Options for ' + item.name) +
+      '<div class="actions"><div class="stepper">' +
+      button('less', line.id, '', '&minus;', 'Less ' + item.name) + '<span>' + App.amount(item, line.qty) + '</span>' +
+      button('plus', line.id, '', '+', 'More ' + item.name) + '</div>' +
+      button('finish', line.id, 'finish', 'Finished', 'Finished: ' + item.name) + '</div></div>';
   }
 
   Object.keys(NAMES).forEach(function (place) {
@@ -50,6 +52,8 @@
         App.undoable(function () { B.finish(id, place); }, item.name + ' is on the To buy list');
       }
       if (name === 'remove') { App.undoable(function () { B.removeStock(id, place); }, item.name + ' removed'); }
+      if (name === 'less') { B.changeStock(id, place, -1); }
+      if (name === 'plus') { B.changeStock(id, place, 1); }
       if (name === 'open') {
         App.picker.open('Put in the ' + NAMES[place].toLowerCase(), function (itemId) { B.addStock(itemId, place); },
           function (itemId) {

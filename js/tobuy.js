@@ -53,10 +53,17 @@
     if (name === 'more') { B.change(id, 1); }
     if (name === 'ask') { asking = id; }
     if (name === 'remove') { undoable(function () { B.remove(id); }, item.name + ' removed'); }
-    if (name === 'accept') { undoable(function () { B.add(id); }, item.name + ' added'); }
+    if (name === 'accept') {
+      App.addToBuy(id, function (clear) {
+        undoable(function () { clear(); B.add(id); }, item.name + ' added');
+        render();
+      });
+    }
     if (name === 'dismiss') { undoable(function () { B.dismiss(id); }, item.name + ' hidden until tomorrow'); }
     if (name === 'open') {
-      App.picker.open('Add to the list', B.add, function (itemId) {
+      App.picker.open('Add to the list', function (itemId) {
+        App.addToBuy(itemId, function (clear) { clear(); B.add(itemId); App.picker.redraw(); });
+      }, function (itemId) {
         var e = B.entry(itemId);
         return e ? App.amount(B.byId[itemId], e.qty) + ' on list' : '';
       });

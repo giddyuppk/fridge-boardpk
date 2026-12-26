@@ -14,7 +14,10 @@
   <div id="top">
     <div id="when"><div id="clock">--:--</div><div id="date"></div></div>
     <div id="buttons">
-      <button type="button" id="diary-open">Cooking diary</button>
+      <div id="shortcuts">
+        <button type="button" id="today-open">What to cook today</button>
+        <button type="button" id="diary-open">Cooking diary</button>
+      </div>
       <button type="button" id="gear" class="round" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3" stroke="currentColor" stroke-width="2.5"/></svg></button>
       <button type="button" id="night" class="round" aria-label="Day or night"></button>
       <div id="micbox">
@@ -111,6 +114,16 @@
   </div>
 </div>
 
+<div id="today" class="screen" hidden>
+  <div class="bar">
+    <button type="button" class="round" data-act="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1>What to cook today</h1>
+    <p></p>
+  </div>
+  <p id="today-line"></p>
+  <div id="today-list" class="madelist"></div>
+</div>
+
 <div id="diary" class="screen" hidden>
   <div class="bar">
     <button type="button" class="round" data-act="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -123,6 +136,23 @@
 
 <button type="button" id="timer-pill" hidden></button>
 <div id="alarm" hidden><div><p id="alarm-text"></p><button type="button" id="alarm-stop" class="big main">Stop</button></div></div>
+
+<div id="already" hidden>
+  <div>
+    <h2 id="already-text"></h2>
+    <button type="button" class="big main" data-act="remove">Remove it there and add to To buy</button>
+    <button type="button" class="big" data-act="keep">Add anyway, keep both</button>
+    <button type="button" class="big" data-act="cancel">Do not add</button>
+  </div>
+</div>
+
+<div id="used" hidden>
+  <div>
+    <h2>What got used?</h2>
+    <div id="used-list"></div>
+    <button type="button" class="big main" data-act="close">Done</button>
+  </div>
+</div>
 
 <div id="qr" hidden>
   <div>
@@ -159,8 +189,10 @@
 <script src="js/tobuy.js"></script>
 <script src="js/stock.js"></script>
 <script src="js/timers.js"></script>
+<script src="js/used.js"></script>
 <script src="js/recipes.js"></script>
 <script src="js/reminders.js"></script>
+<script src="js/today.js"></script>
 <script src="js/diary.js"></script>
 <script src="js/qr.js"></script>
 <script src="js/voice.js"></script>

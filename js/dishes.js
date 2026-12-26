@@ -136,7 +136,16 @@
       'Egg curry|eggs|eggs onion tomato spices',
       'Avial|drumstick|drumstick carrot beans rawbanana coconut curd jeera chilli curryleaves oil salt'
     ],
-    'Poriyal': [
+    'Fry and poriyal': [
+      'Kodi vepudu (chicken fry)|chicken|chicken onion redchilli curryleaves',
+      'Chicken 65|chicken|chicken curd redchilli riceflour ginger garlic',
+      'Egg fry (guddu vepudu)|eggs|eggs onion redchilli curryleaves',
+      'Chepa vepudu (fish fry)|fish|fish redchilli turmeric lemon',
+      'Royyala vepudu (prawn fry)|prawns|prawns onion redchilli curryleaves',
+      'Mutton fry (mamsam vepudu)|mutton|mutton onion pepper curryleaves',
+      'Egg podimas|eggs|eggs onion chilli pepper',
+      'Nethili fry (anchovy)|fish|fish redchilli turmeric riceflour',
+      'Chicken pepper fry|chicken|chicken pepper onion curryleaves',
       'Aloo vepudu|potato|potato redchilli garlic curryleaves',
       'Beans paruppu usili|beans|beans toor chana drychilli',
       'Bendakaya vepudu|okra|okra onion redchilli',

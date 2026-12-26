@@ -5,6 +5,15 @@
   var tab = 'week';     // 'today', 'week' or 'month'
   var adding = false;   // choosing what was cooked today
   var group = window.DISH_GROUPS[0];
+  var fresh = [];       // dishes added since the chooser was opened
+
+  // Asked once, when you finish choosing, for everything just added.
+  function askUsed() {
+    var wanted = [];
+    fresh.forEach(function (name) { var dish = byName(name); if (dish) { wanted = wanted.concat(dish.ingredients); } });
+    fresh = [];
+    App.askUsed(wanted, render);
+  }
 
   function byName(name) {
     for (var i = 0; i < DISHES.length; i++) { if (DISHES[i].name === name) { return DISHES[i]; } }
@@ -55,18 +64,22 @@
 
   App.screens.diary = render;
   window.addEventListener('hashchange', function () {
-    if (location.hash !== '#diary') { tab = 'week'; adding = false; group = window.DISH_GROUPS[0]; }
+    if (location.hash !== '#diary') { tab = 'week'; adding = false; fresh = []; group = window.DISH_GROUPS[0]; }
   });
   el('diary-open').addEventListener('click', function () { location.hash = 'diary'; });
   App.onTap(el('diary'), function (act, id) {
     if (act === 'home') {
       if (!adding) { location.hash = ''; return; }
       adding = false;
+      askUsed();
     }
-    if (act === 'add') { adding = !adding; if (!adding) { tab = 'today'; } }
+    if (act === 'add') { adding = !adding; if (!adding) { tab = 'today'; askUsed(); } }
     if (act === 'tab') { tab = id; }
     if (act === 'group') { group = id; }
-    if (act === 'pick' && !B.cook(id)) { B.uncook(id); }
+    if (act === 'pick') {
+      if (B.cook(id)) { fresh.push(id); }
+      else { B.uncook(id); fresh = fresh.filter(function (name) { return name !== id; }); }
+    }
     if (act === 'unpick') { App.undoable(function () { B.uncook(id); }, 'Removed ' + id); }
     render();
   });

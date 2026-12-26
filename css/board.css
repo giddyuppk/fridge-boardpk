@@ -214,7 +214,9 @@ body.night #daypick button:not(.on) { background: #3b2e20; color: #f3e6cf; }
 .dish b { line-height: 1.1; }
 
 /* Cooking diary */
-#diary-open { min-height: 68px; margin-right: 16px; padding: 0 24px; border-radius: 34px; background: #fbf4e6; font-size: 22px; font-weight: 800; }
+#shortcuts { display: flex; flex-direction: column; margin-right: 16px; }
+#today-open, #diary-open { min-height: 56px; margin-bottom: 10px; padding: 0 24px; border-radius: 28px; background: #fbf4e6; font-size: 22px; font-weight: 800; }
+#today-open { background: #3f6b16; color: #fff; }
 #diary { background: #f8f0e2; }
 #diary .bar .big { margin-right: 0; padding: 0 28px; }
 #diary-body { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 10px; }
@@ -234,3 +236,38 @@ body.night #diary { background: #241a10; color: #f3e6cf; }
 body.night .made { background: #cdbb9b; color: #1d2b12; }
 body.night .made.on { background: #a9bd7c; }
 body.night .chips button:not(.on) { background: #3b2e20; color: #f3e6cf; }
+
+/* Fridge and Kitchen cards: quantity and Finished along the bottom. */
+.shelf .card { flex-wrap: wrap; align-content: center; }
+.shelf .card .thumb { height: 64px; }
+.shelf .card .info { flex: 1; min-width: 0; }
+.shelf .card .actions { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.shelf .card .actions .stepper { margin: 0; }
+.shelf .card .actions .finish { margin: 0; }
+.shelf .card.add { flex-wrap: nowrap; }
+
+/* "Already at home" question */
+#already { position: fixed; z-index: 3; left: 0; top: 0; width: 100%; height: 100%; background: rgba(20,14,8,.75); display: flex; align-items: center; justify-content: center; }
+#already > div { width: 520px; max-height: 100%; overflow-y: auto; background: #f8f0e2; color: #1d2b12; border-radius: 28px; padding: 20px 16px; }
+#already h2 { text-align: center; font-size: 28px; margin-bottom: 14px; }
+#already .big { display: block; width: 100%; margin: 0 0 10px; }
+
+/* "What got used?" after cooking */
+#used { position: fixed; z-index: 3; left: 0; top: 0; width: 100%; height: 100%; background: rgba(20,14,8,.75); display: flex; align-items: center; justify-content: center; }
+#used > div { width: 640px; height: 94%; display: flex; flex-direction: column; background: #f8f0e2; color: #1d2b12; border-radius: 28px; padding: 16px; }
+#used h2 { text-align: center; margin-bottom: 8px; }
+#used-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#used .big { flex: none; margin: 10px 0 0; }
+.usedrow { display: flex; align-items: center; background: #fffaf0; border-radius: 18px; padding: 6px 10px; margin-bottom: 8px; min-height: 64px; }
+.usedrow .thumb { width: 56px; height: 50px; margin-right: 8px; }
+.usedrow .letter { width: 44px; height: 44px; line-height: 44px; font-size: 22px; }
+.usedrow b { flex: 1; min-width: 0; font-size: 20px; }
+.usedrow .stepper { width: 180px; flex: none; margin-right: 10px; }
+.usedrow.gone { background: #e3eac4; }
+.usedrow small { font-size: 17px; font-weight: 700; }
+
+/* What to cook today */
+#today { background: #f8f0e2; }
+#today-line { font-size: 20px; font-weight: 700; margin: 10px 4px 6px; }
+#today-list .made { height: 196px; }
+body.night #today { background: #241a10; color: #f3e6cf; }

@@ -20,6 +20,7 @@
   }
 
   App.picker = {
+    redraw: render,
     open: function (title, pick, label) {
       onPick = pick;
       labelFor = label;

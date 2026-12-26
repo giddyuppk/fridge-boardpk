@@ -141,4 +141,15 @@ assert.strictEqual(new Date((B.weekStart()) * 864e5).getUTCDay(), 1, 'weeks star
 assert.strictEqual(new Date((B.monthStart()) * 864e5).getUTCDate(), 1);
 B.uncook('Idli');
 assert.deepStrictEqual(B.cooked(B.today()).map(function (c) { return c.name; }).indexOf('Idli'), -1);
+// Quantity buttons on the shelf
+empty();
+B.addStock('milk', 'fridge');
+B.changeStock('milk', 'fridge', 1);
+assert.strictEqual(B.stockIn('fridge')[0].qty, 1.5);
+B.state().stock.push({ id: 'milk', qty: 0.5, added: t, useBy: t });
+B.changeStock('milk', 'fridge', -1);
+assert.strictEqual(B.stockIn('fridge')[0].qty, 1.5, 'oldest is used up first');
+assert.strictEqual(B.state().stock.length, 1);
+B.changeStock('milk', 'fridge', -1); B.changeStock('milk', 'fridge', -1); B.changeStock('milk', 'fridge', -1);
+assert.strictEqual(B.stockIn('fridge')[0].qty, 0.5, 'never below one step');
 console.log('All rules pass');

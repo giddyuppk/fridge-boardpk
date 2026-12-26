@@ -66,11 +66,37 @@ var App = (function () {
     timer = setTimeout(hide, ms || (undo ? 6000 : 2000));
   }
 
-  window.addEventListener('hashchange', function () { hide(); refresh(); });
+  // Before putting something on To buy: if it is still at home, ask first.
+  // add(clear) does the adding; it calls clear() first, so that Undo brings the shelf back too.
+  function addToBuy(id, add) {
+    var B = window.Board;
+    var places = ['fridge', 'kitchen'].filter(function (place) {
+      return B.stockIn(place).some(function (line) { return line.id === id; });
+    });
+    if (!B.have(id) || B.entry(id) || !places.length) { add(function () {}); return; }
+    var item = B.byId[id];
+    var where = places.map(function (place) {
+      var line = B.stockIn(place).filter(function (l) { return l.id === id; })[0];
+      return (place === 'fridge' ? 'Fridge' : 'Kitchen') + ' (' + amount(item, line.qty) + ')';
+    }).join(' and ');
+    el('already-text').textContent = item.name + ' is already in the ' + where + '.';
+    choose = function (choice) {
+      el('already').hidden = true;
+      if (choice === 'cancel') { return; }
+      add(function () {
+        if (choice === 'remove') { places.forEach(function (place) { B.removeStock(id, place); }); }
+      });
+    };
+    el('already').hidden = false;
+  }
+  var choose;
+
+  window.addEventListener('hashchange', function () { el('already').hidden = true; hide(); refresh(); });
   window.addEventListener('load', function () {
+    onTap(el('already'), function (choice) { choose(choice); });
     el('undo').addEventListener('click', function () { hide(); if (undoAction) { undoAction(); } });
     refresh();
     if (!window.Board.storageOk()) { toast('This browser is not saving. Changes will be lost.'); }
   });
-  return { screens: screens, refresh: refresh, hide: hide, clock: clock, date: date, amount: amount, escape: escape, onTap: onTap, undoable: undoable, picture: picture, dishPicture: dishPicture, toast: toast, el: el };
+  return { screens: screens, refresh: refresh, hide: hide, clock: clock, date: date, amount: amount, escape: escape, onTap: onTap, undoable: undoable, picture: picture, dishPicture: dishPicture, toast: toast, addToBuy: addToBuy, el: el };
 })();

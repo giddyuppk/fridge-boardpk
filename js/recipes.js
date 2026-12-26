@@ -6,6 +6,7 @@
   var group = window.DISH_GROUPS[0];
   var cooking = false;  // "What can I cook?" is on
   var ticked = {};
+  var back = null;      // screen to return to, when a dish was opened from elsewhere
 
   function missing(dish) {
     return dish.ingredients.filter(function (id) { return !B.have(id) && !B.entry(id); });
@@ -70,13 +71,19 @@
   }
 
   App.screens.recipes = render;
+  App.openDish = function (index) {
+    open = index;
+    back = location.hash.slice(1);
+    location.hash = 'recipes';
+  };
   // Leaving the screen starts it fresh next time.
   window.addEventListener('hashchange', function () {
-    if (location.hash !== '#recipes') { open = null; cooking = false; ticked = {}; group = window.DISH_GROUPS[0]; }
+    if (location.hash !== '#recipes') { open = null; back = null; cooking = false; ticked = {}; group = window.DISH_GROUPS[0]; }
   });
   App.onTap(el('recipes'), function (name, id) {
     if (name === 'home') {
       if (open === null) { location.hash = ''; return; }
+      if (back) { location.hash = back; return; }
       open = null;
     }
     if (name === 'dish') { open = +id; }
@@ -90,7 +97,10 @@
     if (name === 'cooked') {
       var made = DISHES[open].name;
       if (B.cooked(B.today()).some(function (c) { return c.name === made; })) { App.toast('Already in today\'s diary'); }
-      else { App.undoable(function () { B.cook(made); }, 'Added to today\'s diary'); }
+      else {
+        App.undoable(function () { B.cook(made); }, 'Added to today\'s diary');
+        App.askUsed(DISHES[open].ingredients, render);
+      }
     }
     if (name === 'timer') { App.timers.start(+id); }
     if (name === 'stop-timer') { App.timers.cancel(id); }
