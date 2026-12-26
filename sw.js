@@ -1,6 +1,6 @@
 /* Keeps a copy of the board on the tablet so it opens without internet.
    Uses the network when it can, so updates arrive; change VERSION when files are added or removed. */
-var VERSION = 'board-10';
+var VERSION = 'board-13';
 var FILES = ['./', 'index.html', 'manifest.json', 'css/board.css',
   'js/store.js', 'js/dishes.js', 'js/commands.js', 'js/vendor/qrcode.min.js', 'js/app.js', 'js/picker.js',
   'js/home.js', 'js/tobuy.js', 'js/stock.js', 'js/timers.js', 'js/recipes.js', 'js/reminders.js', 'js/qr.js',

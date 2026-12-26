@@ -238,7 +238,10 @@ body.night .made.on { background: #a9bd7c; }
 body.night .chips button:not(.on) { background: #3b2e20; color: #f3e6cf; }
 
 /* Fridge and Kitchen cards: quantity and Finished along the bottom. */
-.shelf .card { flex-wrap: wrap; align-content: center; }
+.sections { margin-top: 8px; }
+.sections:empty { display: none; }
+.sections button { flex-grow: 0; padding: 0 24px; }
+.shelf .card { height: calc((100vh - 192px) / 3); flex-wrap: wrap; align-content: center; }
 .shelf .card .thumb { height: 64px; }
 .shelf .card .info { flex: 1; min-width: 0; }
 .shelf .card .actions { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
@@ -271,3 +274,7 @@ body.night .chips button:not(.on) { background: #3b2e20; color: #f3e6cf; }
 #today-line { font-size: 20px; font-weight: 700; margin: 10px 4px 6px; }
 #today-list .made { height: 196px; }
 body.night #today { background: #241a10; color: #f3e6cf; }
+/* Few categories should not stretch across the whole screen. */
+#today-groups button { flex-grow: 0; padding: 0 24px; }
+/* Nine categories have to fit in one row. */
+#groups button, .chips button { padding-left: 11px; padding-right: 11px; font-size: 18px; }

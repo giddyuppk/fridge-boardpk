@@ -37,14 +37,29 @@
 
   Object.keys(NAMES).forEach(function (place) {
     var shelf = el(place).querySelector('.shelf');
+    var tabs = el(place).querySelector('.sections');
+    var section = 'All';
     function render() {
       var scroll = shelf.scrollTop;
-      shelf.innerHTML = B.stockIn(place).map(card).join('') +
+      var lines = B.stockIn(place);
+      // One button per category that has something here, in the same order as Add item.
+      var sections = B.items.map(function (i) { return i.section; }).filter(function (name, n, all) {
+        return all.indexOf(name) === n && lines.some(function (l) { return B.byId[l.id].section === name; });
+      });
+      if (sections.indexOf(section) < 0) { section = 'All'; }
+      tabs.innerHTML = (sections.length ? ['All'].concat(sections) : []).map(function (name) {
+        return '<button type="button" data-act="section" data-id="' + name + '"' +
+          (name === section ? ' class="on"' : '') + '>' + name + '</button>';
+      }).join('');
+      shelf.innerHTML = lines.filter(function (l) { return section === 'All' || B.byId[l.id].section === section; })
+        .map(card).join('') +
         '<button type="button" class="card add" data-act="open">+ Add item</button>';
       shelf.scrollTop = scroll;
     }
+    window.addEventListener('hashchange', function () { if (location.hash !== '#' + place) { section = 'All'; } });
     App.screens[place] = render;
     App.onTap(el(place), function (name, id) {
+      if (name === 'section') { section = id; asking = null; shelf.scrollTop = 0; render(); return; }
       var item = B.byId[id];
       asking = name === 'ask' ? id : null;
       if (name === 'home') { location.hash = ''; return; }
